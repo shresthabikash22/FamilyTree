@@ -1,0 +1,129 @@
+
+
+----- 1. DIRECT RELATIONSHIPS -----
+
+?- children_of(john, Kids).
+Kids = [james, mary, sarah].
+
+?- children_of(mary, Kids).
+Kids = [lisa, tom].
+
+?- parent(Parent, lisa).
+Parent = mary.
+
+?- child(mary, john).
+true.
+
+----- 2. SIBLING RELATIONSHIPS -----
+
+?- siblings_of(mary, Sibs).
+Sibs = [james, sarah].
+
+?- sibling(james, sarah).
+true.
+
+?- brother(Brother, mary).
+Brother = james.
+
+?- sister(Sister, james).
+Sister = mary.
+
+----- 3. GRANDPARENT & GREAT-GRANDPARENT -----
+
+?- grandchildren_of(robert, GC).
+GC = [james, mary, peter, sarah, susan].
+
+?- grandchildren_of(john, GC).
+GC = [emma, lisa, lucas, mia, oliver, tom].
+
+?- grandparent(john, emma).
+true.
+
+?- grandparent(elizabeth, emma).
+false.
+% Correct — elizabeth is emma's great-grandparent (3 steps), not grandparent (2 steps).
+
+?- great_grandparent(robert, lisa).
+true.
+
+?- great_grandparent(GGP, lisa).
+GGP = robert ;
+GGP = elizabeth.
+
+----- 4. ANCESTOR & DESCENDANT (recursive) -----
+
+?- ancestor(robert, oliver).
+true.
+
+?- ancestor(elizabeth, emma).
+true.
+
+?- ancestors_of(mia, Anc).
+Anc = [elizabeth, john, robert, sarah].
+
+?- ancestors_of(lisa, Anc).
+Anc = [elizabeth, john, mary, robert].
+
+?- descendants_of(john, Desc).
+Desc = [emma, james, lisa, lucas, mary, mia, oliver, sarah, tom].
+
+?- descendants_of(robert, Desc).
+Desc = [alice, emma, james, john, lisa, lucas, mary, mia, oliver, peter, sarah, susan, tom].
+
+?- descendant(lisa, john).
+true.
+
+----- 5. COUSIN RELATIONSHIPS -----
+
+?- cousins_of(emma, C).
+C = [lisa, lucas, mia, tom].
+
+?- cousins_of(lisa, C).
+C = [emma, lucas, mia, oliver].
+
+?- cousin(lisa, tom).
+false.
+% Correct — lisa and tom share mother mary, so they are siblings not cousins.
+
+?- cousin(emma, lucas).
+true.
+
+----- 6. AUNT / UNCLE / NIECE / NEPHEW -----
+
+?- aunt(Aunt, lucas).
+Aunt = mary.
+
+?- uncle(Uncle, lisa).
+Uncle = james.
+
+?- niece(susan, john).
+true.
+
+?- nephew(tom, james).
+true.
+
+----- 7. COMMON ANCESTORS -----
+
+?- common_ancestors_of(emma, lucas, A).
+A = [elizabeth, john, robert].
+
+?- common_ancestors_of(lisa, emma, A).
+A = [elizabeth, john, robert].
+
+?- common_ancestor(lisa, emma, john).
+true.
+
+----- 8. RELATED -----
+
+?- related(robert, lisa).
+true.
+
+?- related(mary, peter).
+true.
+
+----- 9. SECOND COUSIN -----
+
+?- second_cousin(X, Y).
+false.
+
+
